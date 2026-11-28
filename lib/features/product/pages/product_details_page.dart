@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../common/cubits/cart/cart_extension.dart';
+import '../../../common/cubits/favorites/favorites_cubit.dart';
 import '../../../common/models/product_model.dart';
 import '../../../common/widgets/custom_app_bar.dart';
 import '../../../common/widgets/custom_cart_action_bar.dart';
@@ -28,11 +30,11 @@ class ProductDetailsPage extends StatefulWidget {
 
 class _ProductDetailsPageState extends State<ProductDetailsPage> {
   int _quantity = 1;
-  bool _favorite = false;
 
   @override
   Widget build(BuildContext context) {
     final p = widget.product;
+    final favorites = context.watch<FavoritesCubit>();
     return Scaffold(
       appBar: const CustomAppBar(title: AppTexts.productDetails),
       body: SingleChildScrollView(
@@ -47,8 +49,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           children: [
             CustomImageCarousel(
               images: [p.image, p.image, p.image],
-              isFavorite: _favorite,
-              onFavoriteTap: () => setState(() => _favorite = !_favorite),
+              isFavorite: favorites.isFavorite(p),
+              onFavoriteTap: () => favorites.toggle(p),
             ),
             30.verticalSpace,
             Text(p.name, style: AppTextStyles.headline24Bold),

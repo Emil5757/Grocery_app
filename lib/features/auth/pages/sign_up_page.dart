@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../common/cubits/auth/auth_cubit.dart';
 import '../../../common/widgets/custom_arrow_button.dart';
 import '../../../common/widgets/custom_rich_text_action.dart';
 import '../../../common/widgets/custom_text_field.dart';
@@ -15,6 +17,7 @@ import '../../../core/navigation/go.dart';
 import '../../../core/navigation/pager.dart';
 import '../../../core/utils/input_formatters.dart';
 import '../../../core/utils/validator_utils.dart';
+import '../data/models/sign_up_model.dart';
 
 /// "Welcome to our grocery shop": Name, Phone Number, Password on a white
 /// card over the grey page, "Sign Up" + arrow submit, and the Log In link.
@@ -48,7 +51,20 @@ class _SignUpPageState extends State<SignUpPage> {
       setState(() => _autovalidate = AutovalidateMode.onUserInteraction);
       return;
     }
-    Go.to(context, Pager.numberVerification);
+    if (context.read<AuthCubit>().exists(_phoneController.text)) {
+      context.showSnack(AppTexts.accountExists);
+      return;
+    }
+    Go.to(
+      context,
+      Pager.numberVerification(
+        signUp: SignUpModel(
+          fullName: _nameController.text.trim(),
+          phone: _phoneController.text,
+          password: _passwordController.text,
+        ),
+      ),
+    );
   }
 
   @override

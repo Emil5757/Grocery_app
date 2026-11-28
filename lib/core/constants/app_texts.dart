@@ -8,8 +8,13 @@ abstract final class AppTexts {
   static const String onboardCategoryTitle = 'Browse all the category';
   static const String onboardDiscountTitle = 'Amazing Discounts & Offers';
   static const String onboardDeliveryTitle = 'Delivery in 30 Min';
-  static const String onboardDescription =
-      'In aliquip aute exercitation ut et nisi ut mollit. Deserunt dolor elit pariatur aute .';
+  // Two short lines each, to fit the space under the title.
+  static const String onboardCategoryDescription =
+      'Vegetables, meat, medicine, baby care and more. Everything you need in one place.';
+  static const String onboardDiscountDescription =
+      'Save every day with coupons, bundle packs and new offers each week.';
+  static const String onboardDeliveryDescription =
+      'Fresh groceries at your door, fast. Follow your order live on the map.';
 
   // Welcome
   static const String welcomeTo = 'Welcome to our';
@@ -116,8 +121,8 @@ abstract final class AppTexts {
   static const String review = 'Review';
   static String weightLabel(String unit) => 'Weight: $unit';
   static const String productDescription =
-      'Duis aute veniam veniam qui aliquip irure duis sint magna occaecat dolore nisi culpa do. '
-      'Est nisi incididunt aliquip  commodo aliqua tempor.';
+      'Picked fresh and checked by hand before it is packed. Keep cool and use within a few days '
+      'for the best taste. Not happy? Tell us within 24 hours and we will replace it.';
   static const String addedToCart = 'Added to cart';
 
   // Packs
@@ -187,6 +192,7 @@ abstract final class AppTexts {
   // Profile
   static const String profile = 'Profile';
   static String userId(String id) => 'ID: $id';
+  static String userPhone(String phone) => 'Phone: $phone';
   static const String allOrder = 'All Order';
   static const String voucher = 'Voucher';
   static const String address = 'Address';
@@ -312,11 +318,18 @@ abstract final class AppTexts {
   static const String rateQuestion = 'How would you rate the\nquality of this Products';
   static const String leaveComment = 'Leave a your valuable\ncomments';
   static const String commentHint =
-      'Irure velit sunt cupidatat nulla exercitation Lorem sint in ut eiusmod nisi.';
+      'Tell other shoppers about freshness, taste and delivery...';
   static const String submit = 'Submit';
   static const String chooseRating = 'Tap a star to rate the product';
   static const String reviewThanks = 'Thanks for your review!';
   static const String justNow = 'Just now';
+
+  // Accounts (local mock)
+  static const String noAccount = 'No account with this number. Please sign up first.';
+  static const String wrongPassword = 'Wrong password. Try again.';
+  static const String accountExists = 'An account with this number already exists. Log in instead.';
+  static const String accountCreated = 'Account created. Welcome!';
+  static const String oldPasswordWrong = 'Your current password is not correct.';
   static const String you = 'You';
 
   // Delivered
@@ -333,6 +346,11 @@ abstract final class AppTexts {
   // Menu & support pages (page copy lives in features/support/data/models)
   static const String menu = 'Menu';
   static const String inviteFriend = 'Invite Friend';
+  static const String inviteSubject = 'Join me on eGrocery';
+  static const String inviteMessage =
+      'I order my daily groceries with eGrocery: fresh food, fair prices and '
+      'same-day delivery. Search for "eGrocery" in your app store and try it!';
+  static const String inviteCopied = 'Invite message copied. Paste it in any chat.';
   static const String aboutUs = 'About Us';
   static const String faqs = 'FAQs';
   static const String faq = 'FAQ';

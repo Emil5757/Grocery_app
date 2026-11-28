@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../common/cubits/cart/cart_extension.dart';
-import '../../../common/data/product_data.dart';
+import '../../../common/cubits/favorites/favorites_cubit.dart';
 import '../../../common/models/product_model.dart';
 import '../../../common/widgets/custom_app_bar.dart';
 import '../../../common/widgets/custom_empty_state.dart';
@@ -14,28 +15,23 @@ import '../../../core/navigation/go.dart';
 import '../../../core/navigation/pager.dart';
 import '../widgets/favorite_tile.dart';
 
-/// "My Favorite List" (Save tab). `onBack` lets the shell switch tabs.
-class FavoritePage extends StatefulWidget {
+/// "My Favorite List" (Save tab): everything liked with the heart on
+/// Product / Pack Details, newest first. `onBack` lets the shell switch tabs.
+class FavoritePage extends StatelessWidget {
   const FavoritePage({super.key, this.onBack});
 
   final VoidCallback? onBack;
 
   @override
-  State<FavoritePage> createState() => _FavoritePageState();
-}
-
-class _FavoritePageState extends State<FavoritePage> {
-  final List<ProductModel> _items = [...ProductData.favorites];
-
-  @override
   Widget build(BuildContext context) {
+    final items = context.watch<FavoritesCubit>().state;
     return Scaffold(
       appBar: CustomAppBar(
         title: AppTexts.myFavoriteList,
-        showBack: widget.onBack != null,
-        onBack: widget.onBack,
+        showBack: onBack != null,
+        onBack: onBack,
       ),
-      body: _items.isEmpty
+      body: items.isEmpty
           ? CustomEmptyState(
               illustration: SvgPicture.asset(AppAssets.emptyCart, width: 160.r),
               title: AppTexts.emptyWishlist,
@@ -43,13 +39,14 @@ class _FavoritePageState extends State<FavoritePage> {
             )
           : ListView.builder(
               padding: EdgeInsets.symmetric(horizontal: AppSizes.pagePadding.w),
-              itemCount: _items.length,
+              itemCount: items.length,
               itemBuilder: (_, i) {
-                final p = _items[i];
+                final ProductModel p = items[i];
                 return FavoriteTile(
+                  key: ValueKey(p.id),
                   product: p,
                   onTap: () => Go.to(context, Pager.productDetails(p)),
-                  onDelete: () => setState(() => _items.removeAt(i)),
+                  onDelete: () => context.read<FavoritesCubit>().remove(p),
                   onAddToCart: () => context.addToCart(p),
                 );
               },

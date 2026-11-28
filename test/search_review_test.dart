@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:grocery_app/common/cubits/address/address_cubit.dart';
 import 'package:grocery_app/common/cubits/cart/cart_cubit.dart';
+import 'package:grocery_app/common/cubits/auth/auth_cubit.dart';
+import 'package:grocery_app/common/cubits/favorites/favorites_cubit.dart';
 import 'package:grocery_app/common/cubits/review/review_cubit.dart';
 import 'package:grocery_app/common/cubits/search_history/search_history_cubit.dart';
 import 'package:grocery_app/common/cubits/user/user_cubit.dart';
@@ -38,6 +40,8 @@ Future<void> _pump(
           BlocProvider(create: (_) => AddressCubit()),
           BlocProvider.value(value: user ?? UserCubit()),
           BlocProvider.value(value: reviews ?? ReviewCubit()),
+          BlocProvider(create: (_) => FavoritesCubit()),
+          BlocProvider(create: (_) => AuthCubit()),
           BlocProvider.value(value: history ?? SearchHistoryCubit()),
         ],
         child: MaterialApp(theme: AppThemes.light, home: page),

@@ -20,7 +20,7 @@ class CustomAvatar extends StatelessWidget {
     this.background = AppColors.primaryLight,
   });
 
-  /// Asset path of the portrait.
+  /// Asset path of the portrait; empty = person icon (new accounts).
   final String image;
 
   /// Bytes of a user-picked photo.
@@ -47,7 +47,9 @@ class CustomAvatar extends StatelessWidget {
               fit: BoxFit.cover,
               gaplessPlayback: true,
             )
-          : Image.asset(image, height: size.r * 0.92, fit: BoxFit.cover),
+          : image.isEmpty
+              ? Center(child: Icon(Icons.person, color: AppColors.white, size: size.r * 0.6))
+              : Image.asset(image, height: size.r * 0.92, fit: BoxFit.cover),
     );
   }
 }

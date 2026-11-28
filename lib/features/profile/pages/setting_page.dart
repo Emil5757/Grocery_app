@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../common/cubits/auth/auth_extension.dart';
 import '../../../common/widgets/custom_card_scaffold.dart';
 import '../../../common/widgets/custom_confirm_dialog.dart';
 import '../../../common/widgets/custom_list_tile.dart';
@@ -30,7 +31,10 @@ class SettingPage extends StatelessWidget {
           const CustomConfirmDialog(message: AppTexts.deactivateConfirm),
         );
         // TODO: call the deactivate endpoint once a backend exists.
-        if (ok == true && context.mounted) Go.removeAll(context, Pager.welcome);
+        if (ok == true && context.mounted) {
+          context.signOut();
+          Go.removeAll(context, Pager.welcome);
+        }
     }
   }
 

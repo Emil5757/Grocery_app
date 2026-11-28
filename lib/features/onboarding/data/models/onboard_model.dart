@@ -37,14 +37,14 @@ class OnboardModel {
   static const List<OnboardModel> pages = [
     OnboardModel(
       title: AppTexts.onboardCategoryTitle,
-      description: AppTexts.onboardDescription,
+      description: AppTexts.onboardCategoryDescription,
       layers: [
         OnboardLayer(asset: AppAssets.onboardingCategory, left: 0, top: 22, width: 393),
       ],
     ),
     OnboardModel(
       title: AppTexts.onboardDiscountTitle,
-      description: AppTexts.onboardDescription,
+      description: AppTexts.onboardDiscountDescription,
       layers: [
         OnboardLayer(asset: AppAssets.onboardingDiscount, left: 22, top: 7, width: 352),
         OnboardLayer(asset: AppAssets.onboardingSaleBadge, left: 262, top: 14, width: 135),
@@ -52,7 +52,7 @@ class OnboardModel {
     ),
     OnboardModel(
       title: AppTexts.onboardDeliveryTitle,
-      description: AppTexts.onboardDescription,
+      description: AppTexts.onboardDeliveryDescription,
       layers: [
         OnboardLayer(asset: AppAssets.onboardingDelivery, left: 26, top: 40, width: 365),
       ],

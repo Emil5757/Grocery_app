@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../common/cubits/auth/auth_extension.dart';
 import '../../../common/widgets/custom_button.dart';
 import '../../../common/widgets/custom_otp_field.dart';
 import '../../../common/widgets/custom_rich_text_action.dart';
@@ -16,12 +17,16 @@ import '../../../core/extensions/context_extension.dart';
 import '../../../core/navigation/go.dart';
 import '../../../core/navigation/pager.dart';
 import '../../../core/utils/validator_utils.dart';
+import '../data/models/sign_up_model.dart';
 import '../widgets/verified_dialog.dart';
 
 /// "Number verification": mailbox illustration, four digit boxes, Resend
-/// link and Verify. Verify stays disabled until all four digits are in.
+/// link and Verify. Verify stays disabled until all four digits are in;
+/// it then creates the [signUp] account and signs in.
 class NumberVerificationPage extends StatefulWidget {
-  const NumberVerificationPage({super.key});
+  const NumberVerificationPage({super.key, this.signUp});
+
+  final SignUpModel? signUp;
 
   @override
   State<NumberVerificationPage> createState() => _NumberVerificationPageState();
@@ -35,6 +40,13 @@ class _NumberVerificationPageState extends State<NumberVerificationPage> {
   void _verify() {
     context.hideKeyboard();
     if (!_isComplete) return;
+    final s = widget.signUp;
+    // TODO: check the code with the backend once it exists (any 4 digits
+    // pass in the mock).
+    if (s != null && !context.signUp(fullName: s.fullName, phone: s.phone, password: s.password)) {
+      context.showSnack(AppTexts.accountExists);
+      return;
+    }
     Go.dialog(
       context,
       VerifiedDialog(

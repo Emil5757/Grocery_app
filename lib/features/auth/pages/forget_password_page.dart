@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../common/cubits/auth/auth_cubit.dart';
 import '../../../common/widgets/custom_button.dart';
 import '../../../common/widgets/custom_text_field.dart';
 import '../../../core/constants/app_text_styles.dart';
@@ -37,8 +39,12 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
       setState(() => _autovalidate = AutovalidateMode.onUserInteraction);
       return;
     }
-    // TODO: request the reset code once a backend exists.
-    Go.to(context, Pager.newPassword);
+    if (!context.read<AuthCubit>().exists(_phoneController.text)) {
+      context.showSnack(AppTexts.noAccount);
+      return;
+    }
+    // TODO: send a reset code once a backend exists.
+    Go.to(context, Pager.newPassword(phone: _phoneController.text));
   }
 
   @override

@@ -212,6 +212,28 @@ Meat & Fish are free-licence photos from Wikimedia Commons. Their authors and
 licences are in `assets/CREDITS.md`; keep that file with the images (CC BY
 and CC BY-SA photos must stay credited).
 
+## Accounts, onboarding and saved state
+
+There is no backend; accounts live on the device (`shared_preferences`,
+wrapped by `core/utils/local_storage.dart`).
+
+- **Demo account:** phone `505005050`, password `12345678` (`UserData`). Any
+  other number must Sign Up first (Sign Up -> Number Verification creates the
+  account and signs in). Forget Password resets an existing account's
+  password; Change Password checks the current one.
+- Only a salted SHA-256 of each password is stored, never the password. This
+  is a mock: a real app must check passwords on its server.
+- `AuthCubit` keeps the accounts and the session, so a signed-in user goes
+  straight to Main on the next start. Profile edits (`UserCubit`) are saved to
+  the signed-in account by a listener in `main.dart`.
+- **Onboarding** shows only on the first start (`onboarding_seen`); later
+  starts go Splash -> Main (signed in) or Welcome.
+- **Favourites:** the heart on Product / Pack Details adds to "My Favorite
+  List" (`FavoritesCubit`, saved by product id).
+- **Invite Friend** opens the phone's share sheet (`share_plus`, wrapped by
+  `ShareUtil`); where there is none, the message is copied to the clipboard.
+- Tapping anywhere outside a text field closes the keyboard (`main.dart`).
+
 ## Profile photo
 
 Profile → camera badge opens **Profile Photo**: take a photo or choose one,

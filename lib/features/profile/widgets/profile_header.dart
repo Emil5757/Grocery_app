@@ -105,6 +105,15 @@ class ProfileHeader extends StatelessWidget {
                               AppTexts.userId(user.id),
                               style: AppTextStyles.section18Regular.copyWith(color: AppColors.white),
                             ),
+                            if (user.phone.isNotEmpty) ...[
+                              4.verticalSpace,
+                              Text(
+                                AppTexts.userPhone(user.phone),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTextStyles.body16Regular.copyWith(color: AppColors.white),
+                              ),
+                            ],
                           ],
                         ),
                       ),
