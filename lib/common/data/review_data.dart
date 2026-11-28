@@ -5,10 +5,6 @@ import '../models/review_model.dart';
 /// Mock reviews shown under every product (no backend yet). Reviews the user
 /// writes are added on top by `ReviewCubit`.
 abstract final class ReviewData {
-  static const String _text =
-      'Aliqua officia duis occaecat consectetur fugiat nostrud anim dolor commodo officia proident. '
-      'Voluptate nisi reprehenderit.';
-
   static const List<ReviewModel> demo = [
     ReviewModel(
       name: 'Ronti Jordan',
@@ -16,7 +12,7 @@ abstract final class ReviewData {
       avatarBackground: AppColors.avatarPink,
       date: '12 Days ago',
       rating: 5,
-      text: _text,
+      text: 'Everything arrived fresh and well packed, and the courier was right on time. Will order again.',
     ),
     ReviewModel(
       name: 'Jenilliya Cartoos',
@@ -24,7 +20,7 @@ abstract final class ReviewData {
       avatarBackground: AppColors.avatarPeach,
       date: '25 Dec, 2020',
       rating: 5,
-      text: _text,
+      text: 'Good prices and the vegetables were better than at my local market. Delivery took a little longer than shown.',
     ),
     ReviewModel(
       name: 'Anjelina Joli',
@@ -32,7 +28,7 @@ abstract final class ReviewData {
       avatarBackground: AppColors.avatarLilac,
       date: '30 Dec, 2020',
       rating: 5,
-      text: _text,
+      text: 'Easy to order and the app shows exactly where the order is. Great service, thank you!',
     ),
   ];
 

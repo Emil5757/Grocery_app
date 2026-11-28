@@ -6,6 +6,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_durations.dart';
 import '../../../core/navigation/go.dart';
 import '../../../core/navigation/pager.dart';
+import '../../../core/utils/local_storage.dart';
 import '../data/models/onboard_model.dart';
 import '../widgets/onboard_next_button.dart';
 import '../widgets/onboard_slide.dart';
@@ -27,10 +28,16 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   void _next() {
     if (_isLast) {
-      Go.replace(context, Pager.welcome);
+      _finish();
       return;
     }
     _controller.nextPage(duration: AppDurations.normal, curve: Curves.easeInOut);
+  }
+
+  /// Seen once = never again on this device.
+  void _finish() {
+    LocalStorage.setBool(LocalStorage.onboardingSeen, true);
+    Go.replace(context, Pager.welcome);
   }
 
   @override

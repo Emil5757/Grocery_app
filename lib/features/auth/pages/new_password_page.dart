@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../common/cubits/auth/auth_cubit.dart';
 import '../../../common/widgets/custom_button.dart';
 import '../../../common/widgets/custom_text_field.dart';
 import '../../../core/constants/app_texts.dart';
@@ -13,7 +15,10 @@ import '../widgets/auth_card_scaffold.dart';
 /// "New Password": new password + retype (must match), then Done returns
 /// to Log In.
 class NewPasswordPage extends StatefulWidget {
-  const NewPasswordPage({super.key});
+  const NewPasswordPage({super.key, this.phone});
+
+  /// Account to reset (from Forget Password).
+  final String? phone;
 
   @override
   State<NewPasswordPage> createState() => _NewPasswordPageState();
@@ -38,7 +43,8 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
       setState(() => _autovalidate = AutovalidateMode.onUserInteraction);
       return;
     }
-    // TODO: save the new password once a backend exists.
+    final phone = widget.phone;
+    if (phone != null) context.read<AuthCubit>().resetPassword(phone, _passwordController.text);
     context.showSnack(AppTexts.passwordUpdated);
     Go.removeAll(context, Pager.login);
   }

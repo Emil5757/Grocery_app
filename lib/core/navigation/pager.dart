@@ -26,6 +26,7 @@ import '../../features/profile/pages/profile_photo_page.dart';
 import '../../features/profile/pages/setting_page.dart';
 import '../../common/models/pack_model.dart';
 import '../../common/models/product_model.dart';
+import '../../features/auth/data/models/sign_up_model.dart';
 import '../../features/auth/pages/forget_password_page.dart';
 import '../../features/auth/pages/login_options_page.dart';
 import '../../features/auth/pages/login_page.dart';
@@ -69,7 +70,7 @@ import '../../features/wishlist/pages/favorite_page.dart';
 /// Flow: splash -replace-> onboarding -replace-> welcome
 ///       welcome -to-> loginOptions -to-> login
 ///       welcome -to-> signUp <-replace-> login
-///       signUp -to-> numberVerification (Verify -> "Verified!!" dialog)
+///       signUp -to-> numberVerification (Verify creates the account -> "Verified!!")
 ///       login -to-> forgetPassword -to-> newPassword -removeAll-> login
 ///       login / "Verified!!" dialog -removeAll-> main
 ///       main tabs: home | category | favorites | profile
@@ -96,9 +97,9 @@ abstract final class Pager {
   static const Widget loginOptions = LoginOptionsPage();
   static const Widget login = LoginPage();
   static const Widget signUp = SignUpPage();
-  static const Widget numberVerification = NumberVerificationPage();
+  static Widget numberVerification({SignUpModel? signUp}) => NumberVerificationPage(signUp: signUp);
   static const Widget forgetPassword = ForgetPasswordPage();
-  static const Widget newPassword = NewPasswordPage();
+  static Widget newPassword({String? phone}) => NewPasswordPage(phone: phone);
 
   // Shell and its tabs
   static const Widget main = MainPage();

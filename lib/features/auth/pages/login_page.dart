@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../common/cubits/auth/auth_cubit.dart';
+import '../../../common/cubits/auth/auth_extension.dart';
 import '../../../common/widgets/custom_button.dart';
 import '../../../common/widgets/custom_rich_text_action.dart';
 import '../../../common/widgets/custom_text_field.dart';
@@ -40,7 +42,14 @@ class _LoginPageState extends State<LoginPage> {
   void _login() {
     context.hideKeyboard();
     if (!_formKey.currentState!.validate()) return;
-    Go.removeAll(context, Pager.main);
+    switch (context.signIn(_phoneController.text, _passwordController.text)) {
+      case LoginResult.ok:
+        Go.removeAll(context, Pager.main);
+      case LoginResult.noAccount:
+        context.showSnack(AppTexts.noAccount);
+      case LoginResult.wrongPassword:
+        context.showSnack(AppTexts.wrongPassword);
+    }
   }
 
   @override

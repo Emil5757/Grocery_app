@@ -32,6 +32,9 @@ class UserCubit extends Cubit<UserModel> {
 
   void removePhoto() => emit(state.copyWith(clearPhoto: true));
 
+  /// Log In / Sign Up: show that account's profile.
+  void setUser(UserModel user) => emit(user);
+
   /// Log out: back to the mock user.
   void reset() => emit(UserData.demo);
 }

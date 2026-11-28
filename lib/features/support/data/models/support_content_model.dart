@@ -1,6 +1,7 @@
 import '../../../../core/constants/app_texts.dart';
 
-/// Static copy for the Menu and its info pages, transcribed from the designs.
+/// Copy for the Menu and its info pages (layout from the designs, text
+/// written for eGrocery).
 /// Swap these for API data once a backend exists.
 
 /// What a Menu row does when tapped.
@@ -41,15 +42,15 @@ class MenuItemModel {
 
 abstract final class AboutContent {
   static const List<String> paragraphs = [
-    'In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum '
-        'felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus '
-        'elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, '
-        'porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus '
-        'in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius '
-        'laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. '
-        'Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus.',
-    _maecenas,
-    _aliquam,
+    'eGrocery brings your daily needs to your door. Fresh vegetables, fish and '
+        'meat, medicine, baby care, beauty, office and pet supplies: everything a '
+        'household buys every week, in one app, at fair prices.',
+    'We work directly with local farmers and trusted suppliers, check every '
+        'order by hand and pack fresh food in cooled bags, so it reaches you the '
+        'way it left the shelf. Most orders arrive the same day.',
+    'Pay the way you like: card, PayPal or cash on delivery. If something is '
+        'not right, tell us within 24 hours and we will replace it or give your '
+        'money back. Thank you for shopping with us!',
   ];
 }
 
@@ -66,10 +67,39 @@ class FaqModel {
   static const List<double> paragraphGaps = [15.6, 27];
 
   static const List<FaqModel> items = [
-    FaqModel(question: 'How it will take to delivery?', answer: [_shortAnswer]),
     FaqModel(
-      question: 'What is refund system?',
-      answer: [_shortAnswer, _maecenas, _aliquam],
+      question: 'How long does delivery take?',
+      answer: [
+        'Orders placed before 4 pm arrive the same day; later orders arrive the '
+            'next morning. You can follow your courier live on the Order Tracking '
+            'map.',
+      ],
+    ),
+    FaqModel(
+      question: 'What is the refund system?',
+      answer: [
+        'If an item is damaged, missing or not fresh, tell us within 24 hours of '
+            'delivery from My Orders or Contact Us.',
+        'We replace the item with your next order or refund it. Card and PayPal '
+            'refunds go back to the same account within 3-5 working days; cash on '
+            'delivery orders are refunded to your eGrocery wallet straight away.',
+        'Opened medicine and personal care items cannot be returned unless they '
+            'are faulty.',
+      ],
+    ),
+    FaqModel(
+      question: 'Is there a minimum order?',
+      answer: [
+        'No. Delivery is free on orders over \$20; below that a small delivery fee '
+            'is shown at checkout before you pay.',
+      ],
+    ),
+    FaqModel(
+      question: 'Can I change or cancel my order?',
+      answer: [
+        'Yes, while it is still "Confirmed". Open My Orders, choose the order and '
+            'tap Cancel, or call us and we will change it for you.',
+      ],
     ),
   ];
 }
@@ -81,20 +111,38 @@ class TermsSectionModel {
   final String body;
 
   /// Two lines, broken where the design breaks them.
-  static const String heading = 'General site usage last revised\nDecember 12-01-2020.';
+  static const String heading = 'General app usage last revised\nNovember 2026.';
 
   static const String intro =
-      'Welcome to www.saydulmoon.info. Officia irure irure anim nisi exercitation '
-      'velit cupidatat qui Lorem id ad. Amet quis occaecat quis voluptate cupidatat '
-      'quis irure irure consequat irure.';
+      'Welcome to eGrocery. By creating an account or placing an order you agree '
+      'to these terms. Please read them carefully; they explain what you can '
+      'expect from us and what we expect from you.';
 
   static const List<TermsSectionModel> sections = [
-    TermsSectionModel(title: 'Agreement', body: _officia),
-    TermsSectionModel(title: 'Account', body: _officia),
+    TermsSectionModel(
+      title: 'Agreement',
+      body: 'These terms apply every time you use the app. We may update them; '
+          'when we do, we change the revision date above and tell you in the app. '
+          'Using eGrocery after a change means you accept the new terms.',
+    ),
+    TermsSectionModel(
+      title: 'Account',
+      body: 'You need an account to order. Keep your password private and use a '
+          'phone number you own: we use it to confirm orders and deliveries. You '
+          'are responsible for orders placed from your account.',
+    ),
+    TermsSectionModel(
+      title: 'Orders, Prices and Payment',
+      body: 'Prices include tax and are shown before you pay. An order is accepted '
+          'when you receive the confirmation. If an item runs out we will contact '
+          'you and refund it; you are never charged for items you do not receive.',
+    ),
     TermsSectionModel(
       title: 'Relationship With Groceries',
-      body: '$_officia Officia irure irure anim nisi exercitation velit cupidatat qui '
-          'Lorem id ad. Amet quis occaecat quis',
+      body: 'eGrocery sells products from local farms and brands. Product photos '
+          'are examples; fresh food can differ slightly in size and colour. '
+          'Medicine is sold under the advice printed on the pack; ask a doctor or '
+          'pharmacist if you are not sure.',
     ),
   ];
 }
@@ -122,22 +170,3 @@ abstract final class ContactContent {
   static const String email = 'Jonarban45@gmail.com';
   static const String address = '26/C Mohammadpur\nDhaka, Bangladesh';
 }
-
-const String _shortAnswer =
-    'In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum '
-    'felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus '
-    'elementum semper nisi.';
-
-const String _maecenas =
-    'Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit '
-    'amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus '
-    'pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. '
-    'Donec vitae sapien.';
-
-const String _aliquam =
-    'Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus '
-    'viverra nulla ut metus varius laoreet.';
-
-const String _officia =
-    'Officia irure irure anim nisi exercitation velit cupidatat qui Lorem id ad. '
-    'Amet quis occaecat quis voluptate cupidatat quis irure irure consequat irure.';

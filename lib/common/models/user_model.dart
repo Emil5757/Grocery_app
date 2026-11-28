@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 /// The signed-in user. Profile, Edit Profile, Change Phone and the profile
@@ -53,4 +54,27 @@ class UserModel {
     avatar: avatar,
     photo: clearPhoto ? null : (photo ?? this.photo),
   );
+
+  /// For `LocalStorage` (the photo is stored as base64).
+  Map<String, Object?> toJson() => {
+        'firstName': firstName,
+        'lastName': lastName,
+        'id': id,
+        'phone': phone,
+        'gender': gender,
+        'birthday': birthday,
+        'avatar': avatar,
+        if (photo != null) 'photo': base64Encode(photo!),
+      };
+
+  factory UserModel.fromJson(Map<String, Object?> json) => UserModel(
+        firstName: json['firstName'] as String? ?? '',
+        lastName: json['lastName'] as String? ?? '',
+        id: json['id'] as String? ?? '',
+        phone: json['phone'] as String? ?? '',
+        gender: json['gender'] as String? ?? '',
+        birthday: json['birthday'] as String? ?? '',
+        avatar: json['avatar'] as String? ?? '',
+        photo: json['photo'] is String ? base64Decode(json['photo']! as String) : null,
+      );
 }

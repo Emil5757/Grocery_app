@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../common/cubits/cart/cart_cubit.dart';
+import '../../../common/cubits/auth/auth_extension.dart';
 import '../../../common/cubits/user/user_cubit.dart';
 import '../../../common/widgets/custom_confirm_dialog.dart';
 import '../../../common/widgets/custom_list_tile.dart';
@@ -47,8 +47,7 @@ class ProfilePage extends StatelessWidget {
           const CustomConfirmDialog(message: AppTexts.logOutConfirm),
         );
         if (ok == true && context.mounted) {
-          context.read<CartCubit>().clear();
-          context.read<UserCubit>().reset();
+          context.signOut();
           Go.removeAll(context, Pager.welcome);
         }
     }
